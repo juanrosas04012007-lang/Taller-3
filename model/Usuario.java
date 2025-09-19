@@ -22,11 +22,15 @@ public class Usuario {
     public void seleccionarPlan(Plan plan) {
         Suscripcion nuevaSuscripcion = new Suscripcion(this, plan);
         suscripciones.add(nuevaSuscripcion);
-        System.out.println("✅ " + nombre + " se ha suscrito al plan " + plan.nombre + ".");
+        System.out.println(nombre + " se ha suscrito al plan " + plan.nombre + ".");
     }
 
     public void agregarAHistorial(Pelicula pelicula) {
         historial.agregarPelicula(pelicula);
-        System.out.println("🎬 " + pelicula.titulo + " se ha agregado al historial de " + nombre + ".");
+        System.out.println(pelicula.titulo + " se ha agregado al historial de " + nombre + ".");
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 }

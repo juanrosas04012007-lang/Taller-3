@@ -41,4 +41,14 @@ public class Historial {
         sb.setLength(sb.length() - 1); // Quitar el último punto y coma
         return sb.toString();
     }
+
+    public String getPeliculasVistasConNombres() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < peliculasVistas.size(); i++) {
+            Pelicula p = peliculasVistas.get(i);
+            sb.append(p.id).append(":").append(p.titulo);
+            if (i < peliculasVistas.size() - 1) sb.append(";");
+        }
+        return sb.toString();
+    }
 }

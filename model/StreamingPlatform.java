@@ -24,7 +24,6 @@ public class StreamingPlatform {
         String id = String.valueOf(usuarios.size() + 1);
         Usuario usuario = new Usuario(id, nombre, email);
         usuarios.add(usuario);
-        System.out.println("✅ Usuario " + usuario.nombre + " registrado con éxito.");
         return usuario;
     }
 
@@ -34,12 +33,11 @@ public class StreamingPlatform {
             br.readLine(); // Skip header
             while ((line = br.readLine()) != null) {
                 String[] datos = line.split(",");
-                if (datos.length == 4) {
-                    if (datos[0].equals("Basico")) {
-                        planes.add(new PlanBasico(datos[1], datos[2], datos[3], datos[0]));
-                    } else if (datos[0].equals("Premium")) {
-                        planes.add(new PlanPremium(datos[1], datos[2], datos[3], datos[0]));
-                    }
+                if (datos.length < 5) continue; // Salta líneas incompletas
+                if (datos[0].equals("Basico")) {
+                    planes.add(new PlanBasico(datos[1], datos[2], datos[3], Integer.parseInt(datos[4])));
+                } else if (datos[0].equals("Premium") && datos.length >= 6) {
+                    planes.add(new PlanPremium(datos[1], datos[2], datos[3], datos[4], datos[5]));
                 }
             }
         } catch (IOException e) {
@@ -53,6 +51,7 @@ public class StreamingPlatform {
             br.readLine(); // Skip header
             while ((line = br.readLine()) != null) {
                 String[] datos = line.split(",");
+                if (datos.length < 4) continue; // Salta líneas incompletas
                 peliculas.add(new Pelicula(datos[0], datos[1], datos[2], datos[3]));
             }
         } catch (IOException e) {
@@ -61,7 +60,7 @@ public class StreamingPlatform {
     }
 
     public void consultarPeliculas() {
-        System.out.println("\n🎬 Películas Disponibles:");
+        System.out.println("\nPelículas Disponibles:");
         for (Pelicula pelicula : peliculas) {
             System.out.println(pelicula.titulo);
         }
@@ -75,7 +74,7 @@ public class StreamingPlatform {
                     fw.write(suscripcion.usuario.id + "," + suscripcion.usuario.nombre + "," + suscripcion.plan.nombre + "," + suscripcion.fechaInicio + "," + suscripcion.fechaVencimiento + "\n");
                 }
             }
-            System.out.println("✅ Suscripciones guardadas en suscripciones.txt");
+            System.out.println("Suscripciones guardadas en suscripciones.txt");
         } catch (IOException e) {
             System.out.println("Error al guardar suscripciones: " + e.getMessage());
         }
@@ -85,9 +84,9 @@ public class StreamingPlatform {
         try (FileWriter fw = new FileWriter("historiales.txt")) {
             fw.write("usuario,peliculasVistas\n");
             for (Usuario usuario : usuarios) {
-                fw.write(usuario.nombre + "," + usuario.historial.getPeliculasIds() + "\n");
+                fw.write(usuario.nombre + "," + usuario.historial.getPeliculasVistasConNombres() + "\n");
             }
-            System.out.println("✅ Historiales guardados en historiales.txt");
+            System.out.println("Historiales guardados en historiales.txt");
         } catch (IOException e) {
             System.out.println("Error al guardar historiales: " + e.getMessage());
         }
